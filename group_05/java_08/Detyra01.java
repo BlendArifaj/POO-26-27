@@ -1,78 +1,99 @@
 package group_05.java_08;
 
+import java.util.ArrayList;
+
 /*
-    MyShop -> name, pay(payment: PaymentMethod,
-                           Product: string,
-                           Cmimi: float)
-    PaymentMethod ->
-        - CashPayment
-        - CryptoPayment
-        - CardPayment
+Professor -> ProfessorCard
+Student -> StudentCard
+Person -> Card
+
+Scanner -> card reader -> card.log()
+
  */
 public class Detyra01 {
     public static void main(String[] args){
-        MyShop myShop = new MyShop("Shop24/7");
+        IDScanner scanner = new IDScanner("621");
 
-        // Options
-        Payment payment1 = new Payment();
-        Payment payment2 = new CardPayment();
-        Payment payment3 = new CashPayment();
-        CryptoPayment payment4 = new CryptoPayment();
-        CardPayment payment5 = new BankTransferPayment();
+        IDCard student1 = new IDStudentCard("100-200-300", "202505101");
+        IDStudentCard student2 = new IDStudentCard("100-200-301", "202605200");
+        IDCard person1 = new IDCard("542-232-653");
+        IDCard professor1 = new IDProfessorCard("312-321-531", "Sinjale dhe Sisteme");
+        IDProfessorCard professor2 = new IDProfessorCard("231-532-531", "POO");
 
-        myShop.pay(payment1, "Product 1", 10.5f);
-        myShop.pay(payment2, "Product 2", 100.0f);
-        myShop.pay(payment3, "Product 3", 112.2f);
-        myShop.pay(payment4, "Product 4", 55.55f);
-        myShop.pay(payment5, "Product 5", 12.22f);
-
-    }
-}
-class MyShop{
-    private String name;
-    public MyShop(String name){
-        this.name = name;
-    }
-    public void pay(Payment payment, String product, float cost){
-        boolean isSuccess = payment.pay(product, cost);
-        if(isSuccess){
-            System.out.println("Payment confirmed!");
-            return;
-        }
-        System.out.println("Please, retry again later!");
+        scanner.scanId(student1);
+        scanner.scanId(student2);
+        scanner.scanId(person1);
+        scanner.scanId(professor1);
+        scanner.scanId(professor2);
     }
 }
 
-class Payment{
-    public boolean pay(String product, float cost){
-        System.out.println("Payment is not valid!");
-        return false;
+class IDScanner{
+    private final String room;
+    private ArrayList<IDCard> idCards;
+
+    public IDScanner(String room){
+        this.room = room;
+        this.idCards = new ArrayList<>();
+    }
+
+    public void scanId(IDCard idCard){
+        idCard.log(room);
+        this.idCards.add(idCard);
     }
 }
 
-class CashPayment extends Payment{
-    public boolean pay(String product, float cost){
-        System.out.println("Client is paying product " + product
-                            + "that costs " + cost +" with cash!"
+class IDCard{
+    private final String uuid;
+    public IDCard(String uuid){
+        this.uuid = uuid;
+    }
+    public String getUuid(){
+        return this.uuid;
+    }
+    public void log(String room){
+        System.out.println("Unknown card with uuid " + this.uuid + " has been scanned!");
+    }
+}
+class IDProfessorCard extends IDCard{
+    private final String subject;
+    public IDProfessorCard(String uuid, String subject){
+        super(uuid);
+        this.subject = subject;
+    }
+    @Override
+    public void log(String room){
+        System.out.printf(
+                "Professor's card with uuid %s, for subject %s, has been scanned in room %s\n",
+                this.getUuid(), this.subject, room
         );
-        // ...
-        return true;
     }
 }
-class CardPayment extends Payment{
-    public boolean pay(String product, float cost){
-        System.out.println("User is paying with card.");
-        // ... logic
-        return true;
+class IDStudentCard extends IDCard{
+    private final String id;
+    public IDStudentCard(String uuid, String id){
+        super(uuid);
+        this.id = id;
     }
-}
-class CryptoPayment extends Payment{
-    public boolean pay(String product, float cost){
-        System.out.println("User is paying with crypto.");
-        // ... logic
-        return true;
-    }
-}
-class BankTransferPayment extends CardPayment{
 
+    @Override
+    public void log(String room){
+        System.out.printf(
+                "Student with id %s is present in room %s\n",
+                this.id, room
+                );
+    }
 }
+
+//class IDAdministrationCard extends IDCard{
+//
+//}
+
+
+
+
+
+
+
+
+
