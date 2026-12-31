@@ -1,6 +1,6 @@
 package java_fx.java_13.main.java.repository;
 
-import model.Student;
+import java_fx.java_13.main.java.model.Student;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -53,14 +53,17 @@ public class StudentRepository {
 
     public ArrayList<Student> findAll(){
         // logic ...
+        return null;
     }
 
     public Student update(Student student){
         // logic ...
+        return null;
     }
 
     public boolean delete(int id){
         // logic ...
+        return false;
     }
 
 }
